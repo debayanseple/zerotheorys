@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, TreePine, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; duration: number; color: string; trail: [number, number][]; size: number };
 type Ripple = { x: number; y: number; life: number; color: string };
+type Snowflake = { x: number; y: number; size: number; speed: number; phase: number };
 
-export default function DiwaliFireworks() {
+export default function ChristmasEffects() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const lightsRef = useRef<HTMLCanvasElement>(null);
   const [paused, setPaused] = useState(false);
@@ -20,10 +21,11 @@ export default function DiwaliFireworks() {
     const styles = getComputedStyle(document.documentElement);
     const colors = ["--festival-gold", "--festival-rose", "--festival-jade", "--festival-pearl"].map((token) => styles.getPropertyValue(token).trim());
     const wire = styles.getPropertyValue("--festival-wire").trim();
-    let frame = 0, width = 0, height = 0, last = 0, nextBurst = 0, lastTrail = 0, lastClick = 0;
+    let frame = 0, width = 0, height = 0, last = 0, lastTrail = 0, lastClick = 0;
     let elapsed = 0;
     let sparks: Spark[] = [];
     let ripples: Ripple[] = [];
+    let snow: Snowflake[] = [];
     const pointer = { x: -1000, y: -1000, active: false };
     const enabled = () => !paused && !media.matches && !document.hidden;
     const resize = () => {
@@ -36,19 +38,24 @@ export default function DiwaliFireworks() {
       lights.width = width * ratio;
       lights.height = 90 * ratio;
       lightsContext.setTransform(ratio, 0, 0, ratio, 0, 0);
+      snow = Array.from({ length: width < 640 ? 40 : 85 }, () => ({
+        x: Math.random() * width, y: Math.random() * height,
+        size: 1 + Math.random() * 2.5, speed: 15 + Math.random() * 25,
+        phase: Math.random() * Math.PI * 2,
+      }));
     };
     const addSpark = (x: number, y: number, vx: number, vy: number, duration: number, color: string, size = 1.4) => {
       if (sparks.length >= 650) return;
       sparks.push({ x, y, vx, vy, life: duration, duration, color, trail: [], size });
     };
     const burst = (x: number, y: number, clicked = false) => {
-      const color = colors[Math.floor(Math.random() * 3)];
-      const count = width < 640 ? 48 : 88;
+      const color = colors[3] ?? wire;
+      const count = width < 640 ? 36 : 60;
       for (let i = 0; i < count; i++) {
         const angle = i / count * Math.PI * 2;
-        // Alternating petals create a jewel-like chrysanthemum rather than a flat circle.
-        const speed = (clicked ? 100 : 65) + (0.5 + 0.5 * Math.cos(angle * 8)) * (clicked ? 140 : 95);
-        addSpark(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, 1.8 + Math.random() * 0.9, i % 5 === 0 ? colors[3] : color);
+        // Six crystalline branches open into a snowflake on click.
+        const speed = 35 + (0.5 + 0.5 * Math.cos(angle * 6)) * 110;
+        addSpark(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, 1 + Math.random() * 0.6, i % 5 === 0 ? colors[0] : color);
       }
       if (clicked) ripples.push({ x, y, life: 1, color });
     };
@@ -95,7 +102,7 @@ export default function DiwaliFireworks() {
           const proximity = enabled() ? Math.max(0, 1 - distance / 140) : 0;
           const phase = section * 2.3 + j * 0.85;
           const sway = enabled() ? Math.sin(elapsed * 1.4 + phase) * 1.8 + (pointer.x - x) * proximity * 0.06 : 0;
-          const color = colors[(j + section) % 7 === 0 ? 1 : (j + section) % 9 === 0 ? 2 : 0];
+          const color = colors[(j + section) % 3];
           const brightness = 0.65 + Math.sin(elapsed * 1.8 + phase) * 0.16 + proximity * 0.19;
           context.globalAlpha = 0.65;
           context.strokeStyle = wire;
@@ -126,11 +133,25 @@ export default function DiwaliFireworks() {
       context.clearRect(0, 0, width, height);
       if (enabled()) elapsed += dt;
       drawLights();
-      if (enabled()) {
-        if (time > nextBurst) {
-          burst(width * (Math.random() > 0.5 ? 0.85 : 0.13), height * (0.18 + Math.random() * 0.28));
-          nextBurst = time + 2200 + Math.random() * 1800;
+      // Reduced motion keeps a still winter scene rather than a moving overlay.
+      context.fillStyle = colors[3];
+      for (const flake of snow) {
+        if (enabled()) {
+          const distance = Math.hypot(flake.x - pointer.x, flake.y - pointer.y);
+          const drift = pointer.active && distance < 130 ? (flake.x - pointer.x) * (1 - distance / 130) * 0.9 : 0;
+          flake.x += (Math.sin(elapsed * 0.6 + flake.phase) * 10 + drift) * dt;
+          flake.y += flake.speed * dt;
+          if (flake.y > height + 8) { flake.y = -8; flake.x = Math.random() * width; }
+          if (flake.x < -8) flake.x = width + 8;
+          if (flake.x > width + 8) flake.x = -8;
         }
+        context.globalAlpha = 0.3 + flake.size * 0.12;
+        context.beginPath();
+        context.arc(flake.x, flake.y, flake.size, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+      if (enabled()) {
         sparks = sparks.filter((spark) => spark.life > 0);
         context.globalCompositeOperation = "lighter";
         for (const spark of sparks) {
@@ -198,8 +219,11 @@ export default function DiwaliFireworks() {
     <>
       <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-20 h-full w-full" />
       <canvas ref={lightsRef} aria-hidden="true" className="pointer-events-none fixed inset-x-0 top-0 z-[60] h-[90px] w-full" />
-      <div aria-hidden="true" className={`diwali-diya pointer-events-none fixed bottom-4 left-5 z-20 ${paused ? "festival-paused" : ""}`}><span /></div>
-      <Button variant="outline" size="icon" className="fixed bottom-5 right-5 z-40 border-festival-gold/40 bg-background/90 text-festival-gold" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play Diwali fireworks" : "Pause Diwali fireworks"} title={paused ? "Play Diwali fireworks" : "Pause Diwali fireworks"}>
+      <div aria-hidden="true" className="christmas-tree pointer-events-none fixed bottom-4 left-5 z-20 flex flex-col items-center">
+        <Star className="size-3 fill-festival-gold text-festival-gold" />
+        <TreePine className="size-10 text-festival-jade" strokeWidth={1.4} />
+      </div>
+      <Button variant="outline" size="icon" className="fixed bottom-5 right-5 z-40 border-festival-gold/40 bg-background/90 text-festival-gold" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play Christmas effects" : "Pause Christmas effects"} title={paused ? "Play Christmas effects" : "Pause Christmas effects"}>
         {paused ? <Play /> : <Pause />}
       </Button>
     </>

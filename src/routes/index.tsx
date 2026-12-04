@@ -11,7 +11,7 @@ import CTA from "@/components/CTA";
 import Founders from "@/components/Founders";
 import HangingPendant from "@/components/HangingPendant";
 import ScrollFX from "@/components/ScrollFX";
-import DiwaliFireworks from "@/components/DiwaliFireworks";
+import ChristmasEffects from "@/components/ChristmasEffects";
 
 
 export const Route = createFileRoute("/")({
@@ -32,7 +32,7 @@ function Index() {
   return (
     <main className="relative">
       <ScrollFX />
-      <DiwaliFireworks />
+      <ChristmasEffects />
       <Navbar />
       <HangingPendant />
 

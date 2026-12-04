@@ -34,7 +34,7 @@ export default function Hero() {
               AI · Engineering · Growth · 24/7 Ops
             </span>
             <p className="mt-4 flex items-center gap-2 text-sm font-medium text-festival-gold">
-              <span aria-hidden="true">✦</span> Happy Diwali <span aria-hidden="true">✦</span>
+              <span aria-hidden="true">✦</span> Merry Christmas <span aria-hidden="true">✦</span>
             </p>
 
             <h1
