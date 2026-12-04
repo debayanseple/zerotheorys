@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion } from "framer-motion";
+import SnowDeposit from "@/components/SnowDeposit";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -94,13 +95,13 @@ export default function Process() {
               <div
                 key={p.n}
                 data-phase-card
-                className={`shrink-0 w-[68vw] sm:w-[400px] md:w-[460px] h-[44vh] max-h-[360px] rounded-[2rem] p-6 md:p-10 flex flex-col justify-between glass transition-all duration-500 ease-out ${
+                className={`shrink-0 relative overflow-hidden w-[68vw] sm:w-[400px] md:w-[460px] h-[44vh] max-h-[360px] rounded-[2rem] p-6 md:p-10 flex flex-col justify-between glass transition-all duration-500 ease-out ${
                   isActive
                     ? "opacity-100 scale-100 border-foreground/30 shadow-2xl"
                     : "opacity-40 scale-[0.92]"
                 }`}
               >
-
+                <SnowDeposit size="md" />
                 <div className="flex items-baseline justify-between">
                   <span
                     className={`font-display text-6xl md:text-8xl font-semibold transition-colors duration-500 ${

@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { useRef, useState, type MouseEvent } from "react";
 import { Volume2, VolumeX } from "lucide-react";
+import SnowDeposit from "@/components/SnowDeposit";
 import debayanAsset from "@/assets/debayan.png.asset.json";
 import debayanVideoAsset from "@/assets/debayan.mp4.asset.json";
 import mohitPaulAsset from "@/assets/Mohit Paul.jpeg";
@@ -118,6 +119,7 @@ function FounderCard({ f, i, reduce }: { f: Founder; i: number; reduce: boolean 
                    hover:shadow-[0_0_60px_-10px_hsl(var(--primary)/0.55),0_0_120px_-40px_hsl(var(--primary)/0.4)]
                    hover:ring-1 hover:ring-primary/40"
       >
+        <SnowDeposit size="md" />
         <motion.div
           aria-hidden
           style={reduce ? undefined : { background: glowBg, mixBlendMode: "overlay" }}

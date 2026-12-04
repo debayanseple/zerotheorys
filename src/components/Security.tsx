@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ShieldCheck } from "lucide-react";
+import SnowDeposit from "@/components/SnowDeposit";
 
 const certs = ["SOC 2 Type II", "ISO 27001:2022", "GDPR", "HIPAA", "PCI DSS"];
 const residency = ["EU", "US", "IN"];
@@ -16,8 +17,9 @@ export default function Security() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="glass rounded-3xl p-10"
+          className="glass relative overflow-hidden rounded-3xl p-10"
         >
+          <SnowDeposit size="lg" />
           <div className="flex items-center gap-3">
             <div className="size-10 rounded-2xl glass flex items-center justify-center">
               <ShieldCheck className="size-5" strokeWidth={1.5} />
@@ -66,8 +68,9 @@ export default function Security() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.1 }}
-          className="glass rounded-3xl p-10"
+          className="glass relative overflow-hidden rounded-3xl p-10"
         >
+          <SnowDeposit size="lg" />
           <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">
             Technology
           </p>

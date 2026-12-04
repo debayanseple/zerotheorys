@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
+import SnowDeposit from "@/components/SnowDeposit";
 
 export default function CTA() {
   return (
@@ -13,7 +14,8 @@ export default function CTA() {
         transition={{ duration: 0.8 }}
         className="max-w-6xl mx-auto"
       >
-        <div className="glass rounded-3xl p-10 md:p-16">
+        <div className="glass relative overflow-hidden rounded-3xl p-10 md:p-16">
+          <SnowDeposit size="lg" />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div>
               <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground">Start a build</p>
@@ -44,7 +46,8 @@ export default function CTA() {
                 { icon: MapPin, label: "Studio", value: "Anandapolly, Bapuji Nagar, Jadavpur, Near Sulekha, India" },
                 { icon: Clock, label: "Hours", value: "Mon–Sat · 09:00–19:00 IST" },
               ].map((c) => (
-                <div key={c.label} className="glass rounded-2xl p-5">
+                <div key={c.label} className="glass relative overflow-hidden rounded-2xl p-5">
+                  <SnowDeposit size="sm" />
                   <div className="flex items-center gap-2 text-muted-foreground">
                     <c.icon className="size-4" strokeWidth={1.5} />
                     <span className="text-[10px] tracking-widest uppercase">{c.label}</span>
@@ -64,7 +67,8 @@ export default function CTA() {
       </motion.div>
 
       <footer className="mt-24 max-w-6xl mx-auto">
-        <div className="glass rounded-3xl px-8 py-6 flex flex-wrap justify-between items-center gap-4 text-sm text-muted-foreground">
+        <div className="glass relative overflow-hidden rounded-3xl px-8 py-6 flex flex-wrap justify-between items-center gap-4 text-sm text-muted-foreground">
+          <SnowDeposit size="sm" />
           <div className="flex items-center gap-2">
             <span className="size-2 rounded-full bg-gradient-to-br from-neon-blue to-neon-purple" />© 2026 Zero Theorys
             Pvt. Ltd.

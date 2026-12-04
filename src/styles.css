@@ -47,6 +47,11 @@
   --festival-wire: oklch(0.62 0.065 85 / 0.65);
   --festival-glow: 0 0 18px color-mix(in oklab, var(--festival-gold) 55%, transparent);
   --festival-glow-filter: 0 0 8px color-mix(in oklab, var(--festival-gold) 45%, transparent);
+  /* Snow that settles on card corners */
+  --snow-bright: oklch(0.995 0.006 235);
+  --snow-body: oklch(0.93 0.02 232);
+  --snow-shade: oklch(0.78 0.035 236);
+  --snow-shadow: oklch(0.08 0.03 250 / 0.55);
   /* Obsidian dark base */
   --background: oklch(0.13 0.02 270);
   --foreground: oklch(0.98 0.005 270);
@@ -143,4 +148,43 @@
 
 .christmas-tree {
   filter: drop-shadow(var(--festival-glow-filter));
+}
+
+/* ---- Snow deposits: snow piled into the corners of a card ---- */
+.snow-drift {
+  filter: drop-shadow(0 2px 2.5px color-mix(in oklab, var(--snow-shadow) 75%, transparent));
+}
+
+/* The two corners settle differently so the pair never reads as mirrored art. */
+.snow-drift-alt {
+  transform: translateY(1px) rotate(-1.5deg);
+  opacity: 0.95;
+}
+
+.snow-glint {
+  position: absolute;
+  border-radius: 9999px;
+  background: var(--snow-bright);
+  box-shadow: 0 0 7px 1px color-mix(in oklab, var(--snow-bright) 70%, transparent);
+  animation: snow-glint 3.6s ease-in-out infinite;
+}
+
+@keyframes snow-glint {
+  0%,
+  100% {
+    opacity: 0.1;
+    transform: scale(0.5);
+  }
+  45%,
+  55% {
+    opacity: 0.9;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow-glint {
+    animation: none;
+    opacity: 0.4;
+  }
 }

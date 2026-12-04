@@ -10,6 +10,7 @@ import {
   Headphones,
 } from "lucide-react";
 import LogoReveal from "./LogoReveal";
+import SnowDeposit from "./SnowDeposit";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -260,8 +261,9 @@ export default function Services() {
       {/* center visual — animated logo reveal */}
       <div
         data-center
-        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[240px] sm:size-[280px] md:size-[340px] rounded-3xl glass flex items-center justify-center will-change-transform"
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[240px] sm:size-[280px] md:size-[340px] rounded-3xl glass flex items-center justify-center will-change-transform overflow-hidden"
       >
+        <SnowDeposit size="md" />
         <LogoReveal />
       </div>
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SnowDeposit from "@/components/SnowDeposit";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -185,8 +186,9 @@ export default function CaseStudies() {
             <article
               key={s.title}
               data-cs-card
-              className="glass glass-hover rounded-3xl p-8 flex flex-col will-change-transform"
+              className="glass glass-hover relative overflow-hidden rounded-3xl p-8 flex flex-col will-change-transform"
             >
+              <SnowDeposit size="md" />
               <span className="text-[10px] tracking-widest uppercase text-muted-foreground">
                 {s.tag}
               </span>

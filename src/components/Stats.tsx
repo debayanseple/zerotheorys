@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import CountUp from "@/components/CountUp";
+import SnowDeposit from "@/components/SnowDeposit";
 
 const stats = [
   { v: "99.98%", l: "Uptime · trailing 90 days" },
@@ -30,8 +31,9 @@ export default function Stats() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.06 }}
-              className="glass rounded-3xl p-8 md:p-10"
+              className="glass relative overflow-hidden rounded-3xl p-8 md:p-10"
             >
+              <SnowDeposit size="sm" />
               <div className="font-display text-3xl md:text-5xl font-semibold text-gradient">
                 <CountUp value={s.v} />
               </div>
