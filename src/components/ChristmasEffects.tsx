@@ -3,7 +3,6 @@ import { Pause, Play, TreePine, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 type Spark = { x: number; y: number; vx: number; vy: number; life: number; duration: number; color: string; trail: [number, number][]; size: number };
-type Ripple = { x: number; y: number; life: number; color: string };
 type Snowflake = { x: number; y: number; size: number; speed: number; phase: number };
 
 export default function ChristmasEffects() {
@@ -21,10 +20,9 @@ export default function ChristmasEffects() {
     const styles = getComputedStyle(document.documentElement);
     const colors = ["--festival-gold", "--festival-rose", "--festival-jade", "--festival-pearl"].map((token) => styles.getPropertyValue(token).trim());
     const wire = styles.getPropertyValue("--festival-wire").trim();
-    let frame = 0, width = 0, height = 0, last = 0, lastTrail = 0, lastClick = 0;
+    let frame = 0, width = 0, height = 0, last = 0, lastTrail = 0;
     let elapsed = 0;
     let sparks: Spark[] = [];
-    let ripples: Ripple[] = [];
     let snow: Snowflake[] = [];
     const pointer = { x: -1000, y: -1000, active: false };
     const enabled = () => !paused && !media.matches && !document.hidden;
@@ -48,17 +46,6 @@ export default function ChristmasEffects() {
       if (sparks.length >= 650) return;
       sparks.push({ x, y, vx, vy, life: duration, duration, color, trail: [], size });
     };
-    const burst = (x: number, y: number, clicked = false) => {
-      const color = colors[3] ?? wire;
-      const count = width < 640 ? 36 : 60;
-      for (let i = 0; i < count; i++) {
-        const angle = i / count * Math.PI * 2;
-        // Six crystalline branches open into a snowflake on click.
-        const speed = 35 + (0.5 + 0.5 * Math.cos(angle * 6)) * 110;
-        addSpark(x, y, Math.cos(angle) * speed, Math.sin(angle) * speed, 1 + Math.random() * 0.6, i % 5 === 0 ? colors[0] : color);
-      }
-      if (clicked) ripples.push({ x, y, life: 1, color });
-    };
     const move = (event: PointerEvent) => {
       pointer.x = event.clientX;
       pointer.y = event.clientY;
@@ -68,12 +55,6 @@ export default function ChristmasEffects() {
       for (let i = 0; i < 2; i++) {
         addSpark(pointer.x + (Math.random() - 0.5) * 9, pointer.y, (Math.random() - 0.5) * 32, -15 - Math.random() * 25, 0.55 + Math.random() * 0.4, colors[i === 0 ? 0 : 3], 1);
       }
-    };
-    const click = (event: PointerEvent) => {
-      if (!enabled() || event.timeStamp - lastClick < 180) return;
-      if (event.target instanceof Element && event.target.closest("button, a, input, textarea, select, [role='button']")) return;
-      lastClick = event.timeStamp;
-      burst(event.clientX, event.clientY, true);
     };
     const leave = () => { pointer.active = false; };
     const drawLights = () => {
@@ -180,35 +161,21 @@ export default function ChristmasEffects() {
           context.arc(spark.x, spark.y, spark.size, 0, Math.PI * 2);
           context.fill();
         }
-        ripples = ripples.filter((ripple) => ripple.life > 0);
-        for (const ripple of ripples) {
-          ripple.life -= dt * 1.3;
-          context.globalAlpha = Math.max(0, ripple.life * 0.45);
-          context.strokeStyle = ripple.color;
-          context.lineWidth = 1;
-          for (let ring = 0; ring < 2; ring++) {
-            context.beginPath();
-            context.arc(ripple.x, ripple.y, (1 - ripple.life) * (ring === 0 ? 155 : 110) + 3, 0, Math.PI * 2);
-            context.stroke();
-          }
-        }
         context.globalCompositeOperation = "source-over";
         context.globalAlpha = 1;
-      } else { sparks = []; ripples = []; }
+      } else { sparks = []; }
       frame = requestAnimationFrame(draw);
     };
     resize();
     frame = requestAnimationFrame(draw);
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerdown", click, { passive: true });
     document.addEventListener("pointerleave", leave);
     window.addEventListener("blur", leave);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", click);
       document.removeEventListener("pointerleave", leave);
       window.removeEventListener("blur", leave);
       context.clearRect(0, 0, width, height);
